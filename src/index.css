@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-cyber-black text-slate-100 font-sans overflow-x-hidden selection:bg-brand-cyan/30 selection:text-brand-cyan;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    background-image: 
+      radial-gradient(circle at 15% 25%, rgba(176, 38, 255, 0.18) 0%, transparent 45%),
+      radial-gradient(circle at 85% 75%, rgba(0, 245, 212, 0.14) 0%, transparent 45%),
+      radial-gradient(circle at 60% 10%, rgba(59, 130, 246, 0.10) 0%, transparent 40%);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Space Grotesk", Inter, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  /* Custom Glowing Scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-cyber-black/40;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-cyber-light/80 rounded-full border border-cyber-gray hover:bg-brand-cyan/60 transition-colors duration-300;
+  }
+}
+
+/* Glassmorphism Panel styles */
+.glass-panel {
+  @apply bg-cyber-dark/65 backdrop-blur-xl border border-cyber-light/45 rounded-xl;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-panel-glow-cyan {
+  @apply border-brand-cyan/30;
+  box-shadow: 
+    0 8px 32px 0 rgba(0, 0, 0, 0.37),
+    0 0 15px rgba(0, 245, 212, 0.03);
+}
+
+.glass-panel-glow-purple {
+  @apply border-brand-purple/30;
+  box-shadow: 
+    0 8px 32px 0 rgba(0, 0, 0, 0.37),
+    0 0 15px rgba(176, 38, 255, 0.03);
+}
+
+/* Cyber grid layout background */
+.cyber-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(37, 37, 71, 0.15) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 37, 71, 0.15) 1px, transparent 1px);
+}
+
+/* Scanline Effect */
+.scanlines {
+  position: relative;
+  overflow: hidden;
+}
+.scanlines::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 245, 212, 0.04) 50%
+  ), linear-gradient(
+    90deg, 
+    rgba(255, 0, 0, 0.02), 
+    rgba(0, 255, 0, 0.01), 
+    rgba(0, 0, 255, 0.02)
+  );
+  background-size: 100% 4px, 6px 100%;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Digital telemetric indicator text */
+.telemetry-txt {
+  @apply font-mono text-[10px] tracking-widest text-slate-500 uppercase;
+}
+
+/* Pulsing cyber dots */
+.dot-glow-cyan {
+  @apply w-2 h-2 rounded-full bg-brand-cyan animate-pulse shadow-[0_0_8px_#00F5D4];
+}
+.dot-glow-purple {
+  @apply w-2 h-2 rounded-full bg-brand-purple animate-pulse shadow-[0_0_8px_#B026FF];
+}
+.dot-glow-blue {
+  @apply w-2 h-2 rounded-full bg-brand-blue animate-pulse shadow-[0_0_8px_#3B82F6];
+}
+.dot-glow-green {
+  @apply w-2 h-2 rounded-full bg-brand-green animate-pulse shadow-[0_0_8px_#22C55E];
+}
+.dot-glow-red {
+  @apply w-2 h-2 rounded-full bg-rose-500 animate-pulse shadow-[0_0_8px_rgba(244,63,94,0.8)];
+}
+
+/* Neon glow hover links */
+.hover-neon-cyan {
+  @apply transition-all duration-300 hover:text-brand-cyan hover:shadow-[0_0_15px_rgba(0,245,212,0.4)];
+}
+
+/* Text glow */
+.text-glow-cyan {
+  text-shadow: 0 0 8px rgba(0, 245, 212, 0.5);
+}
+.text-glow-purple {
+  text-shadow: 0 0 8px rgba(176, 38, 255, 0.5);
+}
+.text-glow-blue {
+  text-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
+}
+
+/* Gradient text */
+.text-gradient-cyan-purple {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-cyan via-brand-blue to-brand-purple;
+}
